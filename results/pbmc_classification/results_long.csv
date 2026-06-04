@@ -1,0 +1,16 @@
+dataset,model,task,metric,value,is_primary
+pbmc,pca,classification,balanced_accuracy,0.9749763833272237,True
+pbmc,pca,classification,accuracy,0.9748148148148148,False
+pbmc,pca,classification,macro_f1,0.9354217383313734,False
+pbmc,pca,classification,n_classes,8.0,False
+pbmc,pca,classification,n_test,675.0,False
+pbmc,vae,classification,balanced_accuracy,0.9694030875753565,True
+pbmc,vae,classification,accuracy,0.9748148148148148,False
+pbmc,vae,classification,macro_f1,0.9315490753667035,False
+pbmc,vae,classification,n_classes,8.0,False
+pbmc,vae,classification,n_test,675.0,False
+pbmc,random,classification,balanced_accuracy,0.6831330645351943,True
+pbmc,random,classification,accuracy,0.6844444444444444,False
+pbmc,random,classification,macro_f1,0.6510808786097475,False
+pbmc,random,classification,n_classes,8.0,False
+pbmc,random,classification,n_test,675.0,False

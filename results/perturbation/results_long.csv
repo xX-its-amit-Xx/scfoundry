@@ -1,0 +1,10 @@
+dataset,model,task,metric,value,is_primary
+pbmc_pert,pca,perturbation,direction_auc,1.0,True
+pbmc_pert,pca,perturbation,direction_consistency,0.9535977840423584,False
+pbmc_pert,pca,perturbation,effect_size,4.020267486572266,False
+pbmc_pert,vae,perturbation,direction_auc,0.9773572820941242,True
+pbmc_pert,vae,perturbation,direction_consistency,0.9877650141716003,False
+pbmc_pert,vae,perturbation,effect_size,5.947011947631836,False
+pbmc_pert,random,perturbation,direction_auc,0.8511749633746201,True
+pbmc_pert,random,perturbation,direction_consistency,0.7526327967643738,False
+pbmc_pert,random,perturbation,effect_size,1.8968077898025513,False

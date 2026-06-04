@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scfoundry"
+version = "0.1.0"
+description = "A unified, honest harness for single-cell foundation models: extract & fine-tune cell embeddings behind one API and benchmark them against classical baselines."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Amit Shenoy" }]
+keywords = [
+    "single-cell",
+    "foundation-models",
+    "geneformer",
+    "scgpt",
+    "benchmarking",
+    "scanpy",
+    "transcriptomics",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scipy>=1.9",
+    "scikit-learn>=1.2",
+    "anndata>=0.9",
+    "scanpy>=1.9",
+    "umap-learn>=0.5",
+    "torch>=2.0",
+    "typer>=0.9",
+    "matplotlib>=3.6",
+    "rich>=13.0",
+    "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+# Heavy / finicky model backends are opt-in. They pull large pretrained weights
+# from the Hugging Face Hub the first time they run.
+geneformer = ["transformers>=4.30", "datasets>=2.10"]
+scgpt = ["scgpt>=0.2", "transformers>=4.30"]
+dev = ["pytest>=7.0", "pytest-cov>=4.0"]
+all = [
+    "transformers>=4.30",
+    "datasets>=2.10",
+    "scgpt>=0.2",
+    "pytest>=7.0",
+]
+
+[project.scripts]
+scfoundry = "scfoundry.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/amitshenoy/scfoundry"
+Issues = "https://github.com/amitshenoy/scfoundry/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["scfoundry"]
+# Ship the bundled subsample datasets inside the wheel (non-.py data files).
+artifacts = ["scfoundry/data/bundled/*.h5ad"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+]
